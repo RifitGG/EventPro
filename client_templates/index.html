@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Организация Мероприятий - Заказ</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="/" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+                На главную
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>
+                <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                Оформление заявки
+            </h1>
+            <p>Заполните форму, и мы свяжемся с вами в течение часа</p>
+            <div class="progress-bar">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Контакты</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Детали</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Пожелания</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="form-container">
+            <form id="bookingForm">
+                <div class="form-step active" data-step="1">
+                    <h2 class="step-title">Шаг 1: Контактная информация</h2>
+                    
+                    <div class="form-group">
+                        <label>
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            Ваше имя *
+                        </label>
+                        <input type="text" name="name" placeholder="Введите ваше имя" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            Email *
+                        </label>
+                        <input type="email" name="email" placeholder="your@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            Телефон *
+                        </label>
+                        <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required>
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="2">
+                    <h2 class="step-title">Шаг 2: Детали мероприятия</h2>
+                    
+                    <div class="form-group">
+                        <label>
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            Тип мероприятия *
+                        </label>
+                        <select name="event_type" required>
+                            <option value="">Выберите тип</option>
+                            <option value="wedding">Свадьба</option>
+                            <option value="birthday">День рождения</option>
+                            <option value="corporate">Корпоратив</option>
+                            <option value="conference">Конференция</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                                Дата *
+                            </label>
+                            <input type="date" name="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                                Время *
+                            </label>
+                            <input type="time" name="time" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                                Количество гостей *
+                            </label>
+                            <input type="number" name="guests" min="1" placeholder="10" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                                Бюджет (руб.) *
+                            </label>
+                            <input type="number" name="budget" min="0" step="1000" placeholder="50000" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            Место проведения *
+                        </label>
+                        <input type="text" name="location" placeholder="Укажите адрес или название площадки" required>
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="3">
+                    <h2 class="step-title">Шаг 3: Дополнительные пожелания</h2>
+                    
+                    <div class="form-group">
+                        <label>Особые пожелания</label>
+                        <textarea name="requests" rows="6" placeholder="Опишите ваши пожелания к оформлению, развлекательной программе, меню и т.д."></textarea>
+                    </div>
+
+                    <div class="services-select">
+                        <label>Дополнительные услуги:</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="service_photo" value="Фото и видеосъемка">
+                                <span>Фото и видеосъемка</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="service_decor" value="Декорирование зала">
+                                <span>Декорирование зала</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="service_host" value="Ведущий">
+                                <span>Ведущий</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="service_music" value="Музыкальное сопровождение">
+                                <span>Музыкальное сопровождение</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="service_catering" value="Кейтеринг">
+                                <span>Кейтеринг</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="service_transport" value="Транспорт для гостей">
+                                <span>Транспорт для гостей</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="service_flowers" value="Флористика">
+                                <span>Флористика</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="service_animation" value="Аниматоры">
+                                <span>Аниматоры</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="service_fireworks" value="Фейерверк">
+                                <span>Фейерверк</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="service_sound" value="Звуковое оборудование">
+                                <span>Звуковое оборудование</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="service_lighting" value="Световое оформление">
+                                <span>Световое оформление</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="service_cake" value="Торт на заказ">
+                                <span>Торт на заказ</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-summary">
+                        <h3>Ваша заявка:</h3>
+                        <div id="summaryContent"></div>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn-secondary" id="prevBtn" style="display: none;">Назад</button>
+                    <button type="button" class="btn-primary" id="nextBtn">Далее</button>
+                    <button type="submit" class="btn-submit" id="submitBtn" style="display: none;">Отправить заявку</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

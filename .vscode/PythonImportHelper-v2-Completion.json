@@ -1,0 +1,288 @@
+[
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "jsonify",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "jsonify",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "mysql.connector",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "mysql.connector",
+        "description": "mysql.connector",
+        "detail": "mysql.connector",
+        "documentation": {}
+    },
+    {
+        "label": "DB_CONFIG",
+        "importPath": "config",
+        "description": "config",
+        "isExtraImport": true,
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "DB_CONFIG",
+        "importPath": "config",
+        "description": "config",
+        "isExtraImport": true,
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "DB_CONFIG",
+        "importPath": "config",
+        "description": "config",
+        "isExtraImport": true,
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "traceback",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "traceback",
+        "description": "traceback",
+        "detail": "traceback",
+        "documentation": {}
+    },
+    {
+        "label": "subprocess",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "subprocess",
+        "description": "subprocess",
+        "detail": "subprocess",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "get_db",
+        "kind": 2,
+        "importPath": "admin_app",
+        "description": "admin_app",
+        "peekOfCode": "def get_db():\n    try:\n        conn = mysql.connector.connect(**DB_CONFIG)\n        return conn\n    except Exception as e:\n        raise\n@app.route('/')\ndef index():\n    return render_template('dashboard.html')\n@app.route('/api/events')",
+        "detail": "admin_app",
+        "documentation": {}
+    },
+    {
+        "label": "index",
+        "kind": 2,
+        "importPath": "admin_app",
+        "description": "admin_app",
+        "peekOfCode": "def index():\n    return render_template('dashboard.html')\n@app.route('/api/events')\ndef get_events():\n    db = None\n    cursor = None\n    try:\n        db = get_db()\n        cursor = db.cursor(dictionary=True)\n        cursor.execute(\"SELECT * FROM events ORDER BY created_at DESC\")",
+        "detail": "admin_app",
+        "documentation": {}
+    },
+    {
+        "label": "get_events",
+        "kind": 2,
+        "importPath": "admin_app",
+        "description": "admin_app",
+        "peekOfCode": "def get_events():\n    db = None\n    cursor = None\n    try:\n        db = get_db()\n        cursor = db.cursor(dictionary=True)\n        cursor.execute(\"SELECT * FROM events ORDER BY created_at DESC\")\n        events = cursor.fetchall()\n        for event in events:\n            if event.get('event_date'):",
+        "detail": "admin_app",
+        "documentation": {}
+    },
+    {
+        "label": "update_status",
+        "kind": 2,
+        "importPath": "admin_app",
+        "description": "admin_app",
+        "peekOfCode": "def update_status(event_id):\n    db = None\n    cursor = None\n    try:\n        data = request.json\n        db = get_db()\n        cursor = db.cursor()\n        cursor.execute(\"UPDATE events SET status = %s WHERE id = %s\", (data['status'], event_id))\n        db.commit()\n        return jsonify({'success': True})",
+        "detail": "admin_app",
+        "documentation": {}
+    },
+    {
+        "label": "get_team",
+        "kind": 2,
+        "importPath": "admin_app",
+        "description": "admin_app",
+        "peekOfCode": "def get_team():\n    db = None\n    cursor = None\n    try:\n        db = get_db()\n        cursor = db.cursor(dictionary=True)\n        query = \"\"\"\n            SELECT \n                t.*,\n                COUNT(CASE WHEN e.status IN ('confirmed', 'pending') THEN 1 END) as active_assignments",
+        "detail": "admin_app",
+        "documentation": {}
+    },
+    {
+        "label": "assign_team",
+        "kind": 2,
+        "importPath": "admin_app",
+        "description": "admin_app",
+        "peekOfCode": "def assign_team():\n    db = None\n    cursor = None\n    try:\n        data = request.json\n        db = get_db()\n        cursor = db.cursor()\n        cursor.execute(\"INSERT INTO assignments (event_id, team_member_id) VALUES (%s, %s)\",\n                       (data['event_id'], data['team_id']))\n        db.commit()",
+        "detail": "admin_app",
+        "documentation": {}
+    },
+    {
+        "label": "get_assignments",
+        "kind": 2,
+        "importPath": "admin_app",
+        "description": "admin_app",
+        "peekOfCode": "def get_assignments(event_id):\n    db = None\n    cursor = None\n    try:\n        db = get_db()\n        cursor = db.cursor(dictionary=True)\n        query = \"\"\"SELECT t.*, a.assigned_at FROM team_members t\n                   JOIN assignments a ON t.id = a.team_member_id\n                   WHERE a.event_id = %s\"\"\"\n        cursor.execute(query, (event_id,))",
+        "detail": "admin_app",
+        "documentation": {}
+    },
+    {
+        "label": "get_team_workload",
+        "kind": 2,
+        "importPath": "admin_app",
+        "description": "admin_app",
+        "peekOfCode": "def get_team_workload(team_id):\n    db = None\n    cursor = None\n    try:\n        db = get_db()\n        cursor = db.cursor()\n        query = \"\"\"SELECT COUNT(*) FROM assignments a\n                   JOIN events e ON a.event_id = e.id\n                   WHERE a.team_member_id = %s \n                   AND e.status IN ('pending', 'confirmed')\"\"\"",
+        "detail": "admin_app",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "admin_app",
+        "description": "admin_app",
+        "peekOfCode": "app = Flask(__name__, \n            template_folder='admin_templates', \n            static_folder='admin_static',\n            static_url_path='/static')\ndef get_db():\n    try:\n        conn = mysql.connector.connect(**DB_CONFIG)\n        return conn\n    except Exception as e:\n        raise",
+        "detail": "admin_app",
+        "documentation": {}
+    },
+    {
+        "label": "get_db",
+        "kind": 2,
+        "importPath": "client_app",
+        "description": "client_app",
+        "peekOfCode": "def get_db():\n    try:\n        conn = mysql.connector.connect(**DB_CONFIG)\n        return conn\n    except Exception as e:\n        print(f\"Database connection error: {e}\")\n        raise\n@app.route('/')\ndef index():\n    return render_template('landing.html')",
+        "detail": "client_app",
+        "documentation": {}
+    },
+    {
+        "label": "index",
+        "kind": 2,
+        "importPath": "client_app",
+        "description": "client_app",
+        "peekOfCode": "def index():\n    return render_template('landing.html')\n@app.route('/booking')\ndef booking():\n    return render_template('index.html')\n@app.route('/api/book', methods=['POST'])\ndef book_event():\n    db = None\n    cursor = None\n    try:",
+        "detail": "client_app",
+        "documentation": {}
+    },
+    {
+        "label": "booking",
+        "kind": 2,
+        "importPath": "client_app",
+        "description": "client_app",
+        "peekOfCode": "def booking():\n    return render_template('index.html')\n@app.route('/api/book', methods=['POST'])\ndef book_event():\n    db = None\n    cursor = None\n    try:\n        data = request.json\n        print(f\"Received data: {data}\")\n        db = get_db()",
+        "detail": "client_app",
+        "documentation": {}
+    },
+    {
+        "label": "book_event",
+        "kind": 2,
+        "importPath": "client_app",
+        "description": "client_app",
+        "peekOfCode": "def book_event():\n    db = None\n    cursor = None\n    try:\n        data = request.json\n        print(f\"Received data: {data}\")\n        db = get_db()\n        cursor = db.cursor()\n        query = \"\"\"INSERT INTO events \n                   (client_name, client_email, client_phone, event_type, event_date, ",
+        "detail": "client_app",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "client_app",
+        "description": "client_app",
+        "peekOfCode": "app = Flask(__name__, \n            template_folder='client_templates', \n            static_folder='client_static',\n            static_url_path='/static')\ndef get_db():\n    try:\n        conn = mysql.connector.connect(**DB_CONFIG)\n        return conn\n    except Exception as e:\n        print(f\"Database connection error: {e}\")",
+        "detail": "client_app",
+        "documentation": {}
+    },
+    {
+        "label": "DB_CONFIG",
+        "kind": 5,
+        "importPath": "config",
+        "description": "config",
+        "peekOfCode": "DB_CONFIG = {\n    'host': 'localhost',\n    'user': 'root',\n    'password': 'ZzZ11431143',\n    'database': 'event_management',\n    'autocommit': True\n}",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "init_database",
+        "kind": 2,
+        "importPath": "init_db",
+        "description": "init_db",
+        "peekOfCode": "def init_database():\n    try:\n        conn = mysql.connector.connect(\n            host=DB_CONFIG['host'],\n            user=DB_CONFIG['user'],\n            password=DB_CONFIG['password']\n        )\n        cursor = conn.cursor()\n        cursor.execute(\"CREATE DATABASE IF NOT EXISTS event_management\")\n        cursor.close()",
+        "detail": "init_db",
+        "documentation": {}
+    },
+    {
+        "label": "run_servers",
+        "kind": 2,
+        "importPath": "run",
+        "description": "run",
+        "peekOfCode": "def run_servers():\n    client = subprocess.Popen([sys.executable, 'client_app.py'])\n    admin = subprocess.Popen([sys.executable, 'admin_app.py'])\n    try:\n        client.wait()\n        admin.wait()\n    except KeyboardInterrupt:\n        client.terminate()\n        admin.terminate()\nif __name__ == '__main__':",
+        "detail": "run",
+        "documentation": {}
+    }
+]

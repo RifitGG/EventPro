@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель Управления</title>
+    <link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <h2>Admin Panel</h2>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-view="events">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    Заказы
+                </button>
+                <button class="nav-btn" data-view="team">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    Бригада
+                </button>
+                <button class="nav-btn" data-view="analytics">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="12" y1="20" x2="12" y2="10"/>
+                        <line x1="18" y1="20" x2="18" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="16"/>
+                    </svg>
+                    Аналитика
+                </button>
+                <button class="nav-btn" data-view="calendar">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    Календарь
+                </button>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <div id="events-view" class="view active">
+                <div class="header">
+                    <h1>Управление заказами</h1>
+                    <div class="filter-section">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="all">Все статусы</option>
+                            <option value="pending">Ожидают</option>
+                            <option value="confirmed">Подтверждены</option>
+                            <option value="completed">Завершены</option>
+                            <option value="cancelled">Отменены</option>
+                        </select>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Поиск по имени клиента...">
+                    </div>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalEvents">0</div>
+                            <div class="stat-label">Всего заказов</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="pendingEvents">0</div>
+                            <div class="stat-label">Ожидают</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="confirmedEvents">0</div>
+                            <div class="stat-label">Подтверждены</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="completedEvents">0</div>
+                            <div class="stat-label">Завершены</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="eventsList" class="events-list"></div>
+            </div>
+
+            <div id="team-view" class="view">
+                <div class="header">
+                    <h1>Управление бригадой</h1>
+                    <div class="team-controls">
+                        <select id="roleFilter" class="filter-select">
+                            <option value="all">Все роли</option>
+                            <option value="Координатор">Координатор</option>
+                            <option value="Декоратор">Декоратор</option>
+                            <option value="Техник">Техник</option>
+                            <option value="Кейтеринг">Кейтеринг</option>
+                            <option value="Ведущий">Ведущий</option>
+                            <option value="Фотограф">Фотограф</option>
+                            <option value="Видеограф">Видеограф</option>
+                            <option value="Флорист">Флорист</option>
+                            <option value="Звукорежиссер">Звукорежиссер</option>
+                            <option value="Стилист">Стилист</option>
+                            <option value="Шеф-повар">Шеф-повар</option>
+                            <option value="Официант">Официант</option>
+                        </select>
+                        <div class="team-stats">
+                            <div class="team-stat-item">
+                                <span class="team-stat-label">Всего сотрудников:</span>
+                                <span class="team-stat-value" id="totalTeam">0</span>
+                            </div>
+                            <div class="team-stat-item available">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0;">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                <span class="team-stat-label">Доступно:</span>
+                                <span class="team-stat-value" id="availableTeam">0</span>
+                            </div>
+                            <div class="team-stat-item busy">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0;">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                                <span class="team-stat-label">Занято:</span>
+                                <span class="team-stat-value" id="busyTeam">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="teamList" class="team-list"></div>
+            </div>
+
+            <div id="analytics-view" class="view">
+                <div class="header">
+                    <h1>Аналитика и отчеты</h1>
+                    <div class="export-controls">
+                        <select id="reportType" class="filter-select">
+                            <option value="html">HTML отчет</option>
+                            <option value="csv">CSV файл</option>
+                        </select>
+                        <button class="btn-export" onclick="exportReport()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Экспорт отчета
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Статистика по типам мероприятий</h3>
+                        <div id="eventTypeChart"></div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Финансовая сводка</h3>
+                        <div class="finance-stats">
+                            <div class="finance-item">
+                                <div class="finance-label">Общая выручка</div>
+                                <div class="finance-value" id="totalRevenue">0 ₽</div>
+                            </div>
+                            <div class="finance-item">
+                                <div class="finance-label">Средний чек</div>
+                                <div class="finance-value" id="avgBudget">0 ₽</div>
+                            </div>
+                            <div class="finance-item">
+                                <div class="finance-label">Завершенные заказы</div>
+                                <div class="finance-value" id="completedCount">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Популярные локации</h3>
+                        <div id="locationsList" class="locations-list"></div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Загруженность бригады</h3>
+                        <div id="teamWorkload" class="team-workload"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="calendar-view" class="view">
+                <div class="header">
+                    <h1>Календарь мероприятий</h1>
+                    <div class="calendar-controls">
+                        <button id="prevMonth" class="calendar-btn">← Предыдущий</button>
+                        <h2 id="currentMonth"></h2>
+                        <button id="nextMonth" class="calendar-btn">Следующий →</button>
+                    </div>
+                </div>
+                <div id="calendarGrid" class="calendar-grid"></div>
+                <div id="calendarEvents" class="calendar-events">
+                    <h3>Мероприятия на выбранный день</h3>
+                    <div id="dayEventsList"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Детали заказа</h2>
+            <div id="eventDetails"></div>
+            <div class="modal-actions">
+                <h3>Назначить бригаду</h3>
+                <div id="teamSelect"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dayEventsModal" class="modal">
+        <div class="modal-content modal-calendar">
+            <span class="close" onclick="closeDayEventsModal()">&times;</span>
+            <div class="modal-header-calendar">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <h2 id="modalDayDate">Мероприятия на дату</h2>
+            </div>
+            <div id="modalDayEventsList" class="modal-day-events-list"></div>
+        </div>
+    </div>
+
+    <script src="/static/admin.js"></script>
+</body>
+</html>
